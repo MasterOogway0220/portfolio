@@ -7316,13 +7316,13 @@
         
         let exploredTransit = new Set();
         
-        const dmrcStations = ["NORTH CAMPUS", "GTB NAGAR", "VISHWAVIDYALAYA", "KASHMERE GATE", "RAJIV CHOWK", "CENTRAL SECRETARIAT", "HAUZ KHAS", "TERMINUS"];
+        const mumbaiStations = ["CHURCHGATE", "MARINE LINES", "GRANT ROAD", "DADAR", "BANDRA", "ANDHERI", "BORIVALI", "VIRAR"];
         
         const transitStations = [
             { 
                 isOrigin: true, 
-                name: "NORTH CAMPUS", 
-                stationName: dmrcStations[0], 
+                name: "CHURCHGATE", 
+                stationName: mumbaiStations[0], 
                 stat: "Origin", 
                 summary: "INSTRUCTION MANUAL",
                 points: [
@@ -7334,12 +7334,12 @@
                 metrics: ["ACTIVE", "MANUAL", "READY"],
                 keyword: "Terminal"
             },
-            ...inventoryData.map((d, i) => ({ ...d, stationName: dmrcStations[i+1] || `STATION ${i+2}` }))
+            ...inventoryData.map((d, i) => ({ ...d, stationName: mumbaiStations[i+1] || `STATION ${i+2}` }))
         ];
 
         let activeStationIdx = 0;
 
-        const dummyStationsList = ["VISHWAVIDYALAYA", "GTB NAGAR", "KASHMERE GATE", "RAJIV CHOWK", "MANDI HOUSE", "HAUZ KHAS"];
+        const dummyStationsList = ["CHARNI ROAD", "MUMBAI CENTRAL", "LOWER PAREL", "MAHIM", "KHAR ROAD", "GOREGAON"];
 
         function buildRouteMap() {
             const container = document.getElementById('fixed-route-nodes');
