@@ -7375,7 +7375,17 @@
             start: () => window.innerWidth <= 1380 ? "top -6%" : "top top",
             // scroll distance scales with the station count, so adding or removing a
             // project keeps the same feel per station instead of needing a retune
-            end: () => "+=" + (transitStations.length * (window.innerWidth >= 2500 ? 750 : 500)),
+            end: () => "+=" + (transitStations.length * (window.innerWidth >= 2500 ? 1000 : 700)),
+            // settle on the middle of a station rather than wherever the gesture stopped,
+            // so a scroll always lands on a project instead of mid-transition
+            snap: {
+                snapTo: (value) => {
+                    const count = transitStations.length;
+                    return Math.min(1, (Math.floor(value * count) + 0.5) / count);
+                },
+                duration: { min: 0.2, max: 0.5 },
+                ease: "power1.inOut",
+            },
             pin: true,
             pinSpacing: true,
             // drive the stations from scroll progress; without this the section pinned
