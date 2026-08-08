@@ -7377,9 +7377,19 @@
         ScrollTrigger.create({
             trigger: "#vending",
             start: () => window.innerWidth <= 1380 ? "top -6%" : "top top",
-            end: () => window.innerWidth >= 2500 ? "+=3000" : "+=1200",
+            // scroll distance scales with the station count, so adding or removing a
+            // project keeps the same feel per station instead of needing a retune
+            end: () => "+=" + (transitStations.length * (window.innerWidth >= 2500 ? 750 : 500)),
             pin: true,
             pinSpacing: true,
+            // drive the stations from scroll progress; without this the section pinned
+            // for its whole duration with nothing happening and the arrows were the
+            // only way to move between projects
+            onUpdate: (self) => {
+                const count = transitStations.length;
+                const idx = Math.min(count - 1, Math.floor(self.progress * count));
+                if (idx !== activeStationIdx) navigateTransit(idx);
+            },
         });
 
         function navigateTransit(index) {
