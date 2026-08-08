@@ -29,6 +29,40 @@
     <!-- Tone.js (Cinematic Sound Design) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
+    <script>window.__CARDSWAP_ACTIVE__ = true;</script>
+    <!-- React + Babel: powers the CardSwap projects component (React Bits) -->
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js" crossorigin></script>
+    <style>
+        /* --- CardSwap (React Bits) --- */
+        .card-swap-container { position: relative; margin: 0 auto; perspective: 900px; overflow: visible; }
+        .card-swap-container .card {
+            position: absolute; top: 50%; left: 50%;
+            border: 3px solid var(--navy); background: var(--beige); color: var(--navy);
+            box-shadow: 12px 12px 0 rgba(5,16,36,0.9);
+            transform-style: preserve-3d; will-change: transform;
+            backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            padding: 24px 30px; display: flex; flex-direction: column; cursor: pointer; overflow: hidden;
+        }
+        .card-swap-container .card.cs-alt { background: var(--blue); color: var(--beige); border-color: var(--navy); }
+        .card-swap-container .card.cs-dark { background: var(--navy); color: var(--beige); border-color: var(--blue); box-shadow: 12px 12px 0 rgba(1,44,235,0.75); }
+        .cs-co { font-family: 'Bebas_Neue', sans-serif; font-size: 30px; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
+        .cs-desc { font-family: 'DM_Sans', sans-serif; font-size: 12.5px; opacity: .75; margin-top: 6px; line-height: 1.45; }
+        .cs-rule { height: 2px; background: currentColor; opacity: .2; margin: 14px 0; }
+        .cs-role { font-family: 'Schoolbell', cursive; font-size: 34px; line-height: 1; transform: rotate(-1deg); }
+        .cs-dur { font-family: 'DM_Sans', sans-serif; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; opacity: .6; margin-top: 8px; }
+        .cs-pts { margin-top: 14px; display: flex; flex-direction: column; gap: 9px; }
+        .cs-pt { font-family: 'DM_Sans', sans-serif; font-size: 12px; line-height: 1.5; display: flex; gap: 9px; }
+        .cs-pt::before { content: ''; width: 5px; height: 5px; background: currentColor; opacity: .55; margin-top: 7px; flex: 0 0 5px; }
+        .cs-stats { margin-top: auto; padding-top: 12px; display: flex; gap: 20px; border-top: 2px solid currentColor; flex-shrink: 0; }
+        .cs-stat-n { font-family: 'Bebas_Neue', sans-serif; font-size: 22px; line-height: 1; }
+        .cs-stat-l { font-family: 'Schoolbell', cursive; font-size: 9px; text-transform: uppercase; letter-spacing: .1em; opacity: .75; }
+        .cs-hint { position: absolute; top: 18px; right: 22px; font-family: 'DM_Sans', sans-serif; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; opacity: .6; }
+        @media (max-width: 1024px) { .card-swap-container { transform: scale(.82); } }
+        @media (max-width: 768px)  { .card-swap-container { transform: scale(.62); } }
+    </style>
+
     <!-- Fonts: Dr Sugiyama + Inter + DM Mono + Bebas Neue + DM Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3355,7 +3389,7 @@
             <a href="#hero" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F35FF] nav-item active cursor-hover nav-link-route px-3 py-2 text-[12px] sm:px-4 md:px-5 md:py-2.5 md:text-[14px] font-['Gloria_Hallelujah']">Home</a>
             <a href="#about" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F35FF] nav-item cursor-hover nav-link-route px-3 py-2 text-[12px] sm:px-4 md:px-5 md:py-2.5 md:text-[14px] font-['Schoolbell']">Origin</a>
             <a href="#experience" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F35FF] nav-item cursor-hover nav-link-route px-3 py-2 text-[12px] sm:px-4 md:px-5 md:py-2.5 md:text-[14px] font-['Gloria_Hallelujah']">Projects</a>
-            <a href="#vending" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F35FF] nav-item cursor-hover nav-link-route px-3 py-2 text-[12px] sm:px-4 md:px-5 md:py-2.5 md:text-[14px] font-['Schoolbell']">Best Work</a>
+            <a href="#vending" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F35FF] nav-item cursor-hover nav-link-route px-3 py-2 text-[12px] sm:px-4 md:px-5 md:py-2.5 md:text-[14px] font-['Schoolbell']">Personal Work</a>
             <a href="#gallery" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F35FF] nav-item cursor-hover nav-link-route px-3 py-2 text-[12px] sm:px-4 md:px-5 md:py-2.5 md:text-[14px] font-['Gloria_Hallelujah']">Visuals</a>
             <a href="#contact" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F35FF] nav-item cursor-hover nav-link-route px-3 py-2 text-[12px] sm:px-4 md:px-5 md:py-2.5 md:text-[14px] font-['Schoolbell']">Contact</a>
 
@@ -4006,12 +4040,13 @@
                                     <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-[var(--navy)]"></i>
                                 </div>
                                 <span class="font-['Schoolbell'] text-xl md:text-2xl font-bold text-[var(--navy)] leading-snug mb-2 block">Worth a look.</span>
-                                <span class="font-['Schoolbell'] text-base md:text-lg font-bold text-[var(--navy)]/70 tracking-wide leading-relaxed">But If you're short on time,<br>jump straight to next section (Best Work).</span>
+                                <span class="font-['Schoolbell'] text-base md:text-lg font-bold text-[var(--navy)]/70 tracking-wide leading-relaxed">But If you're short on time,<br>jump straight to next section (Personal Work).</span>
                             </div>
                         </div>
 
                         <!-- Stack Area -->
-                        <div class="w-full max-w-[1000px] mx-auto relative z-10" id="stack-area">
+                        <div id="projects-cardswap-root" class="w-full max-w-[1000px] mx-auto relative z-10 flex items-center justify-center"></div>
+                        <div class="w-full max-w-[1000px] mx-auto relative z-10" id="stack-area" style="display:none;">
                             <!-- Cards populated dynamically by JS -->
                         </div>
                     </div>
@@ -4050,7 +4085,7 @@
                                 </div>
 
                                 <!-- "Best" — line 1, dark on the yellow box -->
-                                <div id="vw-best" class="relative z-10 text-[var(--beige)] text-[95px] md:text-[140px] lg:text-[115px] xl:text-[140px] font-bold capitalize will-change-transform">Best</div>
+                                <div id="vw-best" class="relative z-10 text-[var(--beige)] text-[52px] md:text-[80px] lg:text-[66px] xl:text-[80px] font-bold capitalize will-change-transform">Personal</div>
                                 <!-- "Work" — line 2, white with deep shadow -->
                                 <div id="vw-work" class="relative z-10 text-[#0F35FF] text-[95px] md:text-[140px] lg:text-[115px] xl:text-[140px] font-bold capitalize will-change-transform" style="text-shadow: 4px 4px 0px rgba(11,11,11,0.85);">Work</div>
                             </div>
@@ -4471,7 +4506,7 @@
                         </div>
 
                         <!-- Social Links -->
-                        <div class="contact-stagger flex gap-8 mt-4">
+                        <div class="contact-stagger flex flex-wrap md:justify-end gap-x-8 gap-y-4 mt-4">
                             <a href="tel:+917715992977"
                                class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F35FF] relative text-white/50 font-['Schoolbell'] text-sm md:text-base uppercase tracking-widest hover:text-[var(--blue)] transition-all duration-300 hover:scale-[1.03] group">
                                 PHONE
@@ -4479,9 +4514,15 @@
                                 <!-- Optional thin line extension (blueprint feel) -->
                                 <span class="absolute top-1/2 -left-3 w-2 h-[1px] bg-white/20 group-hover:bg-[var(--blue)] transition-colors"></span>
                             </a>
-                            <a href="#" rel="noopener noreferrer" data-todo="add-linkedin-url"
+                            <a href="https://www.linkedin.com/in/aditya-nair-8224a2275/" target="_blank" rel="noopener noreferrer"
                                class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F35FF] relative text-white/50 font-['Schoolbell'] text-sm md:text-base uppercase tracking-widest hover:text-[var(--blue)] transition-all duration-300 hover:scale-[1.03] group">
                                 LINKEDIN
+                                <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-[var(--blue)] transition-all duration-300 group-hover:w-full"></span>
+                                <span class="absolute top-1/2 -left-3 w-2 h-[1px] bg-white/20 group-hover:bg-[var(--blue)] transition-colors"></span>
+                            </a>
+                            <a href="https://github.com/MasterOogway0220" target="_blank" rel="noopener noreferrer"
+                               class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F35FF] relative text-white/50 font-['Schoolbell'] text-sm md:text-base uppercase tracking-widest hover:text-[var(--blue)] transition-all duration-300 hover:scale-[1.03] group">
+                                GITHUB
                                 <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-[var(--blue)] transition-all duration-300 group-hover:w-full"></span>
                                 <span class="absolute top-1/2 -left-3 w-2 h-[1px] bg-white/20 group-hover:bg-[var(--blue)] transition-colors"></span>
                             </a>
@@ -4558,52 +4599,60 @@
         // Define stackData at the very top of the script so it is initialized before renderStack() execution
         const stackData = [
             {
-                company: 'Finance CRM', desc: 'Financial services platform for a securities brokerage firm', duration: 'React · Electron · Node', role: 'Desktop CRM',
+                company: 'AgentBandhu', desc: 'WhatsApp CRM for insurance agents · agentbandhu.com', duration: 'Next.js · TypeScript', role: 'SaaS Product',
                 points: [
-                    'Packaged a React app as a native <strong class="text-current underline decoration-2 underline-offset-2">Windows desktop app with Electron</strong>, with real-time dashboards, NSE ledger automation and task management for the brokerage team.',
-                    'Shipped a <strong class="text-current underline decoration-2 underline-offset-2">5-tier role-based access control</strong> system and automated NSE ledger reconciliation across the platform.'
+                    'A <strong class="text-current underline decoration-2 underline-offset-2">WhatsApp-first CRM for insurance agents</strong> — client records, policy renewal tracking and a shared inbox that keeps every customer conversation in one thread.',
+                    'Reminder scheduling built around policy renewal dates, with birthday and greeting messages going out through the same automated pipeline.'
                 ],
-                stats: [{ num: '5-Tier', label: 'RBAC' }, { num: 'Real-time', label: 'Dashboards' }, { num: 'NSE', label: 'Ledger Automation' }]
+                stats: [{ num: 'WhatsApp', label: 'First CRM' }, { num: 'Automated', label: 'Renewal Reminders' }, { num: 'Shared', label: 'Team Inbox' }]
             },
             {
-                company: 'NPS ERP', desc: 'Multi-tenant ERP for a steel manufacturing firm', duration: 'Next.js · Express · MySQL', role: 'Enterprise ERP',
+                company: 'Nexus Clubs', desc: 'Student club platform · web portals + mobile app', duration: 'Next.js 16 · Expo · Prisma', role: 'Platform',
                 points: [
-                    'Built a multi-tenant ERP with <strong class="text-current underline decoration-2 underline-offset-2">204 API endpoints across 110 database models</strong>, powering configurable document generation.',
-                    'Delivered <strong class="text-current underline decoration-2 underline-offset-2">GST e-invoice compliance</strong> and 12+ configurable PDF templates for the manufacturer.'
+                    '<strong class="text-current underline decoration-2 underline-offset-2">Four portals</strong> — super, zonal, college and student — on Next.js 16 with Prisma and MySQL, serving the web app and every API the mobile app calls.',
+                    'Expo / React Native app for club officers with <strong class="text-current underline decoration-2 underline-offset-2">QR check-in that replays offline</strong>, plus events, calendar and a member directory.'
                 ],
-                stats: [{ num: '204', label: 'API Endpoints' }, { num: '110', label: 'DB Models' }, { num: '12+', label: 'PDF Templates' }]
+                stats: [{ num: '4', label: 'Portals' }, { num: 'Offline', label: 'QR Check-In' }, { num: 'Web +', label: 'Mobile' }]
             },
             {
-                company: 'Kedar Oak', desc: 'SEBI-registered research analyst website', duration: 'React · Tailwind', role: 'Advisory Site',
+                company: 'Gaur HRMS', desc: 'Mini HRMS + payroll for an industrial services firm', duration: 'Next.js 16 · React Native', role: 'HRMS + Payroll',
                 points: [
-                    'Built a responsive site for a <strong class="text-current underline decoration-2 underline-offset-2">SEBI-registered research analyst</strong> — equity advisory, investor education and mentorship.',
-                    'Led a <strong class="text-current underline decoration-2 underline-offset-2">credibility-first design</strong> for a regulated audience, structured for trust and clarity.'
+                    'HRMS and payroll portal on <strong class="text-current underline decoration-2 underline-offset-2">Next.js 16</strong>, split across super-admin and head-office payroll roles.',
+                    'Paired with a <strong class="text-current underline decoration-2 underline-offset-2">React Native supervisor app</strong> on Expo, so site supervisors work from the field against one shared backend.'
                 ],
-                stats: [{ num: 'SEBI', label: 'Registered' }, { num: 'React', label: '+ Tailwind' }, { num: 'Trust', label: 'First Design' }]
+                stats: [{ num: '2', label: 'Apps, 1 Backend' }, { num: 'Expo', label: 'Supervisor App' }, { num: 'Payroll', label: 'Automation' }]
             },
             {
-                company: 'Kesar Securities', desc: 'SEBI-registered investment advisory website', duration: 'Next.js · Tailwind', role: 'Investment Site',
+                company: 'GHCBA Dashboard', desc: 'Member dashboard for a High Court Bar Association', duration: 'Next.js 16 · React 19 · Supabase', role: 'Member Portal',
                 points: [
-                    'Corporate site for a <strong class="text-current underline decoration-2 underline-offset-2">SEBI-registered investment firm</strong> — equities, mutual funds, IPOs and depository services.',
-                    'Delivered a <strong class="text-current underline decoration-2 underline-offset-2">structured, trustworthy layout</strong> for investors on Next.js + Tailwind.'
+                    'Member dashboard for the <strong class="text-current underline decoration-2 underline-offset-2">Guwahati High Court Bar Association</strong> — Next.js 16 and React 19 on Supabase Postgres, hosted in the Mumbai region.',
+                    'The PRD called for .NET 8, SQL Server and IIS; <strong class="text-current underline decoration-2 underline-offset-2">rebuilt on Next.js + Supabase</strong> for a leaner stack and a faster path to production.'
                 ],
-                stats: [{ num: 'Next.js', label: '+ Tailwind' }, { num: '4+', label: 'Services' }, { num: 'SEBI', label: 'Registered' }]
+                stats: [{ num: 'Supabase', label: 'Postgres + Auth' }, { num: 'React 19', label: 'Next.js 16' }, { num: 'Mumbai', label: 'ap-south-1' }]
             },
             {
-                company: 'Sleep Well', desc: 'Interactive educational web experience · Live Demo', duration: 'GSAP · Three.js · 3D', role: 'Scroll Story',
+                company: 'BVM 2026', desc: 'Trade-fair app prototype · Bharatiya Vyapar Mahotsav', duration: 'HTML · Figma', role: 'App Prototype',
                 points: [
-                    'Scroll-based storytelling on the <strong class="text-current underline decoration-2 underline-offset-2">science of sleep</strong>, built for the Webflow × Contra Challenge.',
-                    'Used <strong class="text-current underline decoration-2 underline-offset-2">motion and 3D assets</strong> to make education genuinely engaging.'
+                    'Interactive prototype of the <strong class="text-current underline decoration-2 underline-offset-2">Bharatiya Vyapar Mahotsav 2026</strong> trade-fair app, built from a Figma design as one self-contained HTML file.',
+                    'Exhibitor directory, sector browsing and stall and product detail views, populated with real listings and logos from the official event.'
                 ],
-                stats: [{ num: 'GSAP', label: '+ Three.js' }, { num: '3D', label: 'Assets' }, { num: 'Live', label: 'Demo' }]
+                stats: [{ num: '22', label: 'Exhibitors' }, { num: 'Figma', label: 'To Prototype' }, { num: '1 File', label: 'No Build Step' }]
             },
             {
-                company: 'Vision Pro Clone', desc: "Recreation of Apple's Vision Pro page · Live Demo", duration: 'React · GSAP · Three.js', role: 'Product Clone',
+                company: 'Traffic Jam', desc: 'Astrology consultation app · Flutter MVP', duration: 'Flutter · Dart', role: 'Mobile App',
                 points: [
-                    "<strong class=\"text-current underline decoration-2 underline-offset-2\">Pixel-perfect recreation</strong> of Apple's Vision Pro page with a cinematic layout.",
-                    'High-end <strong class="text-current underline decoration-2 underline-offset-2">scroll animations</strong> built with React, GSAP and Three.js.'
+                    'Flutter app for the <strong class="text-current underline decoration-2 underline-offset-2">Traffic Jam for Life</strong> MVP — user profiles with birth data, an astrology engine and in-app consultations.',
+                    'Built against a documented service split: auth, user, astro engine, consultation and notifications sitting behind an API gateway.'
                 ],
-                stats: [{ num: 'Pixel', label: 'Perfect' }, { num: 'GSAP', label: 'Scroll' }, { num: '3D', label: 'Three.js' }]
+                stats: [{ num: 'Flutter', label: 'iOS + Android' }, { num: 'Swiss Eph.', label: 'Astro Engine' }, { num: '5', label: 'Backend Services' }]
+            },
+            {
+                company: 'Rotary Zones 4–8', desc: 'Multi-country Rotary zone site · rizones45678.org', duration: 'Next.js · TypeScript', role: 'Org Website',
+                points: [
+                    'Public site for <strong class="text-current underline decoration-2 underline-offset-2">Rotary Zones 4 to 8</strong>, covering member clubs across India, Sri Lanka, Nepal, the Maldives and Bhutan.',
+                    'Content organised around the seven areas of focus, with a dedicated section for the Sri Lanka Rotary Institute 2026.'
+                ],
+                stats: [{ num: '5', label: 'Nations' }, { num: '7', label: 'Causes' }, { num: 'Zones 4–8', label: 'Rotary' }]
             }
         ];
 
@@ -6456,7 +6505,7 @@
         let stackOpenIdx = -1;
 
         function renderStack() {
-            if(!stackArea) return;
+            if(!stackArea || window.__CARDSWAP_ACTIVE__) return;
             stackArea.innerHTML = '';
             
             const themes = [
@@ -6503,11 +6552,12 @@
                             ${c.desc ? `<div class="font-['DM_Sans'] text-[11px] md:text-[12px] normal-case tracking-normal opacity-70 leading-snug">${c.desc}</div>` : ''}
                         </div>
                         <div class="flex items-center gap-3 shrink-0 pointer-events-none">
+                            <span class="expand-icon font-['DM_Sans'] text-[10px] md:text-[11px] font-bold uppercase tracking-widest opacity-70 whitespace-nowrap">READ MORE +</span>
                             <div class="w-8 md:w-12 h-3 md:h-4 bg-current opacity-80"></div>
                         </div>
                     </div>
 
-                    <div class="w-full h-[1px] ${theme.divider} opacity-20 mb-3 mt-1 relative z-10"></div>
+                    <div class="w-full h-[1px] ${theme.divider} opacity-20 mb-8 mt-1 relative z-10"></div>
 
                     <div class="flex justify-between items-end w-full relative z-20 mb-4 pr-2 md:pr-4">
                         <div class="font-['Schoolbell'] text-5xl md:text-6xl leading-[1.1] text-current capitalize transform -rotate-[1deg]">${c.role}</div>
@@ -6599,11 +6649,11 @@
                 if(isOpen) {
                     exp.classList.add('open');
                     exp.style.marginTop = '20px';
-                    if (icon) icon.innerText = 'COLLAPSE -';
+                    if (icon) icon.innerText = 'CLOSE −';
                 } else {
                     exp.classList.remove('open');
                     exp.style.marginTop = '0px';
-                    if (icon) icon.innerText = 'EXPAND +';
+                    if (icon) icon.innerText = 'READ MORE +';
                 }
             });
             
@@ -7194,6 +7244,65 @@
                         <div class="brutal-stat-card"><div class="brutal-stat-big">3D</div><div class="brutal-stat-sub">Three.js</div><div class="brutal-stat-label">product moments</div></div>
                     </div>
                 </div>`
+            },
+            {
+                id: 'MedChain Secure', client: 'MedChain Secure', name: 'MedChain Secure', tags: ['Next.js', 'Solidity', 'IPFS', 'Ethereum'], stat: 'Research Paper', bg: '#051024', text: '#F4EFE6', sysId: '07',
+                keyword: 'Blockchain',
+                summary: "Decentralized medical records system with role-based access, and the co-authored research paper behind it.",
+                points: ["Co-authored a research paper on blockchain medical records", "Smart contracts enforce patient, doctor and hospital permissions", "Files encrypted before IPFS storage, MetaMask for authentication"],
+                metrics: ["IPFS", "3-ROLE", "ETHEREUM"],
+                metricLabels: ["DECENTRALIZED", "ACCESS CONTROL", "TESTNET"],
+                customHTML: `
+                <div class="brutal-wrap" style="--bg-color: #051024; --text-color: #F4EFE6;">
+                    <div class="reveal-blur">
+                        <span class="brutal-overline">Research &middot; Blockchain &middot; Co-authored Paper</span>
+                        <h1 class="brutal-title">MEDCHAIN SECURE</h1>
+                        <div class="brutal-sub">A blockchain-based medical records file sharing system</div>
+                        <div class="brutal-tags">
+                            <span class="brutal-tag">Next.js</span>
+                            <span class="brutal-tag">Solidity</span>
+                            <span class="brutal-tag">IPFS</span>
+                            <span class="brutal-tag">Ethereum</span>
+                        </div>
+                    </div>
+
+                    <div class="brutal-hook reveal-text">
+                        <span class="brutal-overline mb-3 block" style="font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.8;">THE PAPER</span>
+                        Carrying paper records into an emergency does not work.<br/>
+                        <span class="font-['DM_Sans'] font-[400] text-xl md:text-3xl tracking-tight mt-2 inline-block mb-4">"MedChain Secure: A Blockchain-Based Medical Records File Sharing System" &mdash; co-authored with Rashmi M. Pote, Department of Computer Science, G. N. Khalsa College (Autonomous), Mumbai.</span>
+                        <div class="font-['Schoolbell'] text-xs uppercase tracking-widest opacity-80 space-y-1">
+                            <div>&mdash; Written and built, not just theorised</div>
+                            <div>&mdash; Tested on the Ethereum testnet</div>
+                            <div>&mdash; Patient owns the access, not the hospital</div>
+                        </div>
+                    </div>
+
+                    <div class="brutal-grid-3 reveal-blur" style="transition-delay: 0.2s;">
+                        <div class="brutal-grid-item">
+                            <div class="brutal-num">01</div>
+                            <div class="brutal-item-title text-xl">Role-Based Access</div>
+                            <div class="brutal-item-desc">Smart contracts enforce what <strong class="text-[var(--text-color)] font-bold">patients, doctors and hospitals</strong> can each see and do.</div>
+                        </div>
+                        <div class="brutal-grid-item">
+                            <div class="brutal-num">02</div>
+                            <div class="brutal-item-title text-xl">Encrypted Storage</div>
+                            <div class="brutal-item-desc">Records are encrypted before they reach <strong class="text-[var(--text-color)] font-bold">IPFS</strong>, with MetaMask handling authentication.</div>
+                        </div>
+                        <div class="brutal-grid-item">
+                            <div class="brutal-num">03</div>
+                            <div class="brutal-item-title text-xl">Emergency Access</div>
+                            <div class="brutal-item-desc">Lookup by <strong class="text-[var(--text-color)] font-bold">patient ID or phone number</strong>, so an unfamiliar hospital is not starting from zero.</div>
+                        </div>
+                    </div>
+
+                    <div class="brutal-overline mt-12 w-max reveal-text">Tech &amp; Findings // Metrics</div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-[3rem] my-16 reveal-blur" style="transition-delay: 0.4s;">
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">IPFS</div><div class="brutal-stat-sub">Decentralized</div><div class="brutal-stat-label">no single owner</div></div>
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">3-Role</div><div class="brutal-stat-sub">Access Control</div><div class="brutal-stat-label">enforced on-chain</div></div>
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">Ethereum</div><div class="brutal-stat-sub">Testnet</div><div class="brutal-stat-label">tamper-evident</div></div>
+                    </div>
+                </div>`
             }
         ];
 
@@ -7207,7 +7316,7 @@
         
         let exploredTransit = new Set();
         
-        const dmrcStations = ["NORTH CAMPUS", "GTB NAGAR", "VISHWAVIDYALAYA", "KASHMERE GATE", "RAJIV CHOWK", "CENTRAL SECRETARIAT", "TERMINUS"];
+        const dmrcStations = ["NORTH CAMPUS", "GTB NAGAR", "VISHWAVIDYALAYA", "KASHMERE GATE", "RAJIV CHOWK", "CENTRAL SECRETARIAT", "HAUZ KHAS", "TERMINUS"];
         
         const transitStations = [
             { 
@@ -7816,7 +7925,7 @@
         const hinglishPhrases = [
             "Built this site myself. Blame me for the bugs.",
             "I design it, then I build it.",
-            "Fastest way to know me: Best Work → Contact.",
+            "Fastest way to know me: Personal Work → Contact.",
             "Where clean design meets clean code.",
             "This website exists because a PDF felt boring.",
             "Most proud of the projects in \"Best Work\"."
@@ -7905,6 +8014,138 @@
         }, { threshold: 0.8 });
         
         document.querySelectorAll('.spread-deck, .spread-reels').forEach(el => spreadObserver.observe(el));
+    </script>
+    <!-- CardSwap (React Bits) — vanilla-page React island for the projects section -->
+    <script type="text/babel" data-presets="react">
+      const { Children, cloneElement, forwardRef, isValidElement, useEffect, useMemo, useRef } = React;
+
+      const Card = forwardRef(({ customClass, ...rest }, ref) => (
+        <div ref={ref} {...rest} className={`card ${customClass ?? ''} ${rest.className ?? ''}`.trim()} />
+      ));
+      Card.displayName = 'Card';
+
+      const makeSlot = (i, distX, distY, total) => ({
+        x: i * distX, y: -i * distY, z: -i * distX * 1.5, zIndex: total - i
+      });
+      const placeNow = (el, slot, skew) =>
+        gsap.set(el, {
+          x: slot.x, y: slot.y, z: slot.z, xPercent: -50, yPercent: -50,
+          skewY: skew, transformOrigin: 'center center', zIndex: slot.zIndex, force3D: true
+        });
+
+      const CardSwap = ({
+        width = 500, height = 400, cardDistance = 60, verticalDistance = 70,
+        delay = 5000, pauseOnHover = false, onCardClick, skewAmount = 6,
+        easing = 'elastic', children
+      }) => {
+        const config = easing === 'elastic'
+          ? { ease: 'elastic.out(0.6,0.9)', durDrop: 2, durMove: 2, durReturn: 2, promoteOverlap: 0.9, returnDelay: 0.05 }
+          : { ease: 'power1.inOut', durDrop: 0.8, durMove: 0.8, durReturn: 0.8, promoteOverlap: 0.45, returnDelay: 0.2 };
+
+        const childArr = useMemo(() => Children.toArray(children), [children]);
+        const refs = useMemo(() => childArr.map(() => React.createRef()), [childArr.length]);
+        const order = useRef(Array.from({ length: childArr.length }, (_, i) => i));
+        const tlRef = useRef(null);
+        const intervalRef = useRef();
+        const container = useRef(null);
+
+        useEffect(() => {
+          const total = refs.length;
+          refs.forEach((r, i) => placeNow(r.current, makeSlot(i, cardDistance, verticalDistance, total), skewAmount));
+
+          const swap = () => {
+            if (order.current.length < 2) return;
+            const [front, ...rest] = order.current;
+            const elFront = refs[front].current;
+            const tl = gsap.timeline();
+            tlRef.current = tl;
+            tl.to(elFront, { y: '+=500', duration: config.durDrop, ease: config.ease });
+            tl.addLabel('promote', `-=${config.durDrop * config.promoteOverlap}`);
+            rest.forEach((idx, i) => {
+              const el = refs[idx].current;
+              const slot = makeSlot(i, cardDistance, verticalDistance, refs.length);
+              tl.set(el, { zIndex: slot.zIndex }, 'promote');
+              tl.to(el, { x: slot.x, y: slot.y, z: slot.z, duration: config.durMove, ease: config.ease }, `promote+=${i * 0.15}`);
+            });
+            const backSlot = makeSlot(refs.length - 1, cardDistance, verticalDistance, refs.length);
+            tl.addLabel('return', `promote+=${config.durMove * config.returnDelay}`);
+            tl.call(() => { gsap.set(elFront, { zIndex: backSlot.zIndex }); }, undefined, 'return');
+            tl.to(elFront, { x: backSlot.x, y: backSlot.y, z: backSlot.z, duration: config.durReturn, ease: config.ease }, 'return');
+            tl.call(() => { order.current = [...rest, front]; });
+          };
+
+          swap();
+          intervalRef.current = window.setInterval(swap, delay);
+
+          if (pauseOnHover) {
+            const node = container.current;
+            const pause = () => { tlRef.current?.pause(); clearInterval(intervalRef.current); };
+            const resume = () => { tlRef.current?.play(); intervalRef.current = window.setInterval(swap, delay); };
+            node.addEventListener('mouseenter', pause);
+            node.addEventListener('mouseleave', resume);
+            return () => {
+              node.removeEventListener('mouseenter', pause);
+              node.removeEventListener('mouseleave', resume);
+              clearInterval(intervalRef.current);
+            };
+          }
+          return () => clearInterval(intervalRef.current);
+        }, [cardDistance, verticalDistance, delay, pauseOnHover, skewAmount, easing]);
+
+        const rendered = childArr.map((child, i) =>
+          isValidElement(child)
+            ? cloneElement(child, {
+                key: i, ref: refs[i],
+                style: { width, height, ...(child.props.style ?? {}) },
+                onClick: e => { child.props.onClick?.(e); onCardClick?.(i); }
+              })
+            : child
+        );
+
+        return <div ref={container} className="card-swap-container" style={{ width, height }}>{rendered}</div>;
+      };
+
+      // --- wire the projects data into the stack ---
+      const PROJECTS = typeof stackData !== 'undefined' ? stackData : [];
+      const SKINS = ['cs-alt', '', 'cs-dark', 'cs-alt', '', 'cs-dark', 'cs-alt'];
+      const strip = s => String(s).replace(/<[^>]+>/g, '');
+
+      function ProjectsSwap() {
+        const [idx, setIdx] = React.useState(0);
+        return (
+          <CardSwap
+            width={640} height={360}
+            cardDistance={26} verticalDistance={10}
+            skewAmount={5} delay={5200} pauseOnHover={true}
+            onCardClick={setIdx}
+          >
+            {PROJECTS.map((p, i) => (
+              <Card key={p.company} customClass={SKINS[i % SKINS.length]}>
+                <span className="cs-hint">Hover to pause</span>
+                <div className="cs-co">{p.company}</div>
+                <div className="cs-desc">{p.desc}</div>
+                <div className="cs-rule"></div>
+                <div className="cs-role">{p.role}</div>
+                <div className="cs-dur">// {p.duration}</div>
+                <div className="cs-pts">
+                  {p.points.map((pt, k) => <div className="cs-pt" key={k}>{strip(pt)}</div>)}
+                </div>
+                <div className="cs-stats">
+                  {p.stats.map((s, k) => (
+                    <div key={k}>
+                      <div className="cs-stat-n">{s.num}</div>
+                      <div className="cs-stat-l">{s.label}</div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            ))}
+          </CardSwap>
+        );
+      }
+
+      const csRoot = document.getElementById('projects-cardswap-root');
+      if (csRoot && PROJECTS.length) ReactDOM.createRoot(csRoot).render(<ProjectsSwap />);
     </script>
 </body>
 </html>
