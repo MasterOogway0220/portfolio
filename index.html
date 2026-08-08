@@ -4343,7 +4343,18 @@
                                 gsap.ticker.fps(15); // Reduce frame rate to minimize jarring movement
                             }
 
-                                const insomniacImages = ["mischiefmanagediidraft1.png", "8.debunkingmyths.png", "safarnama.png", "5.mumbai-colorgrading.png", "de57b5f1-9795-4d6d-a063-062ef8a4ee59.jpeg", "d95bb0c2-546c-494c-b40f-0e47506f1a4c.jpeg", "valentinespecialpost.png", "fukcaverageposter.jpg", "1dad6dae-ed67-4d04-86a3-b5cfa019f38f.jpeg", "7.3.dusummervacation.png", "e69df499-dd26-4d02-9eb8-9b7bd40e0505.jpeg", "47a7f269-a9af-4309-a72e-d0120a24d8ea.jpeg", "4031e24f-8d86-4a19-840d-a57f91107b10_1_201_a.jpeg", "2.beyondthehypei3-tiler.png", "2(2).jpg", "ammm.png", "5.histrionicajudges.png", "1.charades.png", "1(1).png", "7.jpeg", "1.1.prajaktakoliibooklaunch(1).png", "12.png", "9.invitationithefinalhand.png", "2e3cb980-6afb-49e3-9f5d-7cea9943c17a.jpeg", "7.2.dusummervacation.png", "1.mschficarousel.png", "1.stillrollin’.png", "7.1.dusummervacation.png", "7.4.dusummervacation.png", "3.evocusidramsoc.png", "1.1.priyanshumodiistandeeihistrionica.png", "20.jpg", "1(2).png", "22.png", "4.sharktankpanelibizstreet.png", "rntl..png", "23.jpg", "f64a91b4-1d10-4ea2-b8fd-6b5ca2825475_1_105_c.jpeg", "13.1.giveaway(1).jpg", "64740a27-7c2f-4e74-a84a-6717f5918fe9_1_105_c.jpeg", "24fb5243-7a38-45aa-88ff-e6742ee477bc.jpeg", "2.playstationicrossroads.png", "19.jpg", "xkmnk.png", "093b1d12-3f48-4208-a33c-0d3f9adfb345.jpeg", "262daae1-dd64-4200-9d3a-26310da58f34_1_105_c.jpeg", "2.raahwarga.png", "chance.jpg", "lalalalalala.png", "7.festiveseasonibrandsicarousel.png", "2.png", "5d27e539-02e0-4930-be55-030e03e58d27.jpeg", "1.jpg", "1.png", "13.2.giveaway.jpg", "3.zomatoiassignmentpost.png"];
+                                const insomniacWork = [
+                                    { f: 'sleep-well.png',      n: 'Sleep Well',      u: 'https://sleep-well-inky.vercel.app',   d: 'Scroll-driven story on the science of sleep. GSAP + Three.js.' },
+                                    { f: 'kedar.png',           n: 'Kedar Oak',       u: 'https://kedar-ten.vercel.app',         d: 'Site for a SEBI-registered research analyst.' },
+                                    { f: 'kesar.png',           n: 'Kesar Securities',u: 'https://www.kesarsecurities.in',       d: 'Investment advisory - equities, mutual funds, IPOs.' },
+                                    { f: 'mad-dogs.png',        n: 'Mad Dogs',        u: 'https://mad-dogs.vercel.app',          d: 'Motion-led studio page.' },
+                                    { f: 'k72.png',             n: 'K72',             u: 'https://k72-bice-one.vercel.app',      d: 'Agency site recreation.' },
+                                    { f: 'gta6.png',            n: 'GTA VI',          u: 'https://gta6-chi.vercel.app',          d: 'Cinematic landing page tribute.' },
+                                    { f: 'agency.png',          n: 'Agency',          u: 'https://agency-navy-psi.vercel.app',   d: 'Creative agency layout with scroll motion.' },
+                                    { f: 'awward.png',          n: 'Awward',          u: 'https://awward-ten.vercel.app',        d: 'Awwwards-style interactive concept.' },
+                                    { f: 'effwa.png',           n: 'Effwa Infra',     u: 'https://effwa.vercel.app',             d: 'Environmental engineering firm site.' },
+                                    { f: 'kaizen-infotech.png', n: 'Kaizen Infotech', u: 'https://kaizen-infotech.vercel.app',   d: 'Software company site.' }
+                                ];
                                 
                                 const canvas = document.getElementById("cursor-trail-canvas");
                                 let imgIndex = 0;
@@ -4383,11 +4394,19 @@
                                         boingSynth.triggerAttackRelease("G5", "64n", "+0", 0.05);
                                     }
 
-                                    const src = `./${insomniacImages[imgIndex]}`;
-                                    imgIndex = (imgIndex + 1) % insomniacImages.length;
+                                    const item = insomniacWork[imgIndex];
+                                    const src = `./work/${item.f}`;
+                                    imgIndex = (imgIndex + 1) % insomniacWork.length;
 
                                     const img = document.createElement("img");
                                     img.src = src;
+                                    img.alt = item.n;
+                                    img.style.pointerEvents = 'auto';
+                                    img.style.cursor = 'pointer';
+                                    img.addEventListener('click', function(ev){
+                                        ev.stopPropagation();
+                                        showWorkDetail(item);
+                                    });
                                     
                                     const baseWidth = window.innerWidth < 768 ? 160 : window.innerWidth <= 1440 ? 240 : 320;
                                     const scale = 0.7 + Math.random() * 0.4; // 0.7x to 1.1x scale
@@ -7770,6 +7789,34 @@
         }, { threshold: 0.8 });
         
         document.querySelectorAll('.spread-deck, .spread-reels').forEach(el => spreadObserver.observe(el));
+    </script>
+    <!-- insomniac Work: detail panel shown when a hover-trail frame is clicked -->
+    <div id="work-detail" class="fixed inset-0 z-[10050] hidden items-center justify-center bg-[#05101c]/85 backdrop-blur-md p-6">
+        <div class="relative w-full max-w-[560px] bg-[#F4EFE6] text-[#051024] border-[3px] border-[#051024] shadow-[14px_14px_0_rgba(5,16,36,0.9)] p-7">
+            <button id="work-detail-close" aria-label="Close" class="absolute top-3 right-3 w-9 h-9 border-[2px] border-[#051024] bg-[#F4EFE6] font-bold leading-none">&times;</button>
+            <div id="work-detail-name" class="font-['Bebas_Neue'] text-4xl uppercase tracking-wide leading-none"></div>
+            <div id="work-detail-desc" class="font-['DM_Sans'] text-[14px] leading-relaxed mt-3 mb-5 opacity-80"></div>
+            <a id="work-detail-url" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-block font-['DM_Sans'] text-[12px] font-bold uppercase tracking-widest border-b-2 border-[#0F35FF] text-[#0F35FF] break-all"></a>
+        </div>
+    </div>
+
+    <script>
+      (function(){
+        const panel = document.getElementById('work-detail');
+        const close = () => { panel.classList.add('hidden'); panel.classList.remove('flex'); };
+        window.showWorkDetail = function(item){
+          document.getElementById('work-detail-name').textContent = item.n;
+          document.getElementById('work-detail-desc').textContent = item.d;
+          const a = document.getElementById('work-detail-url');
+          a.href = item.u;
+          a.textContent = item.u.replace(/^https?:\/\//,'');
+          panel.classList.remove('hidden'); panel.classList.add('flex');
+        };
+        document.getElementById('work-detail-close').addEventListener('click', close);
+        panel.addEventListener('click', e => { if (e.target === panel) close(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      })();
     </script>
 </body>
 </html>
