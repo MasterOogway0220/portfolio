@@ -4819,21 +4819,17 @@
         const loaderBar = document.getElementById('loader-bar');
         const loaderDot = document.getElementById('loader-dot');
         if(loadingProgress) {
-            gsap.to({ val: 0 }, {
-                val: 100,
-                duration: 4.9,
-                ease: "power1.inOut",
-                onUpdate: function() {
-                    const raw = this.targets()[0].val;
-                    const percent = Math.floor(raw).toString().padStart(2, '0');
-                    loadingProgress.innerText = `${percent}%`;
-                    if (loaderBar) loaderBar.style.width = Math.floor(raw) + '%';
-                },
-                onComplete: function() {
-                    if (loaderDot) {
-                        loaderDot.style.backgroundColor = '#22c55e';
-                        loaderDot.style.boxShadow = '0 0 10px rgba(34,197,94,0.8)';
-                    }
+            // drive the counter off the intro timeline so 100% lands exactly when the
+            // reveal happens; the old fixed 4.9s tween finished ~10s early and left the
+            // page sitting on a solid blue screen reading 100%
+            introTl.eventCallback('onUpdate', function() {
+                const raw = introTl.progress() * 100;
+                const percent = Math.floor(raw).toString().padStart(2, '0');
+                loadingProgress.innerText = `${percent}%`;
+                if (loaderBar) loaderBar.style.width = Math.floor(raw) + '%';
+                if (raw >= 99 && loaderDot) {
+                    loaderDot.style.backgroundColor = '#22c55e';
+                    loaderDot.style.boxShadow = '0 0 10px rgba(34,197,94,0.8)';
                 }
             });
         }
@@ -7275,18 +7271,18 @@
 
                                     <!-- Bottom: Oversized Impact Metrics -->
                                     ${i !== 0 ? `
-                                    <div class="flex justify-between items-end w-full border-t border-white/40 pt-3 mt-auto">
+                                    <div class="flex justify-between items-end w-full border-t border-white/40 pt-3 pb-1 mt-auto">
                                         <div class="flex flex-col">
                                             <span aria-hidden="true" class="font-['Open_Sauce_One'] font-bold text-white text-[9px] md:text-[11px] tracking-widest uppercase mb-1">${st.metricLabels ? st.metricLabels[0] : 'METRIC 1'}</span>
-                                            <div class="font-['Bebas_Neue'] text-[35px] md:text-[50px] leading-[0.8] tracking-tight text-white">${st.metrics ? st.metrics[0] : stat}</div>
+                                            <div class="font-['Bebas_Neue'] text-[26px] md:text-[36px] leading-[1.05] tracking-tight text-white">${st.metrics ? st.metrics[0] : stat}</div>
                                         </div>
                                         <div class="flex flex-col">
                                             <span aria-hidden="true" class="font-['Open_Sauce_One'] font-bold text-white text-[9px] md:text-[11px] tracking-widest uppercase mb-1">${st.metricLabels ? st.metricLabels[1] : 'METRIC 2'}</span>
-                                            <div class="font-['Bebas_Neue'] text-[35px] md:text-[50px] leading-[0.8] tracking-tight text-white">${st.metrics ? st.metrics[1] : '80%'}</div>
+                                            <div class="font-['Bebas_Neue'] text-[26px] md:text-[36px] leading-[1.05] tracking-tight text-white">${st.metrics ? st.metrics[1] : '80%'}</div>
                                         </div>
                                         <div class="flex flex-col text-right">
                                             <span aria-hidden="true" class="font-['Open_Sauce_One'] font-bold text-white text-[9px] md:text-[11px] tracking-widest uppercase mb-1">${st.metricLabels ? st.metricLabels[2] : 'METRIC 3'}</span>
-                                            <div class="font-['Bebas_Neue'] text-[35px] md:text-[50px] leading-[0.8] tracking-tight text-white">${st.metrics ? st.metrics[2] : '24H'}</div>
+                                            <div class="font-['Bebas_Neue'] text-[26px] md:text-[36px] leading-[1.05] tracking-tight text-white">${st.metrics ? st.metrics[2] : '24H'}</div>
                                         </div>
                                     </div>
                                     ` : ''}
