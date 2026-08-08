@@ -7316,12 +7316,12 @@
         
         let exploredTransit = new Set();
         
-        const mumbaiStations = ["CHURCHGATE", "MARINE LINES", "GRANT ROAD", "DADAR", "BANDRA", "ANDHERI", "BORIVALI", "VIRAR"];
+        const mumbaiStations = ["THANE", "MULUND", "GHATKOPAR", "KURLA", "MATUNGA", "DADAR", "BYCULLA", "CSMT"];
         
         const transitStations = [
             { 
                 isOrigin: true, 
-                name: "CHURCHGATE", 
+                name: "THANE", 
                 stationName: mumbaiStations[0], 
                 stat: "Origin", 
                 summary: "INSTRUCTION MANUAL",
@@ -7339,7 +7339,7 @@
 
         let activeStationIdx = 0;
 
-        const dummyStationsList = ["CHARNI ROAD", "MUMBAI CENTRAL", "LOWER PAREL", "MAHIM", "KHAR ROAD", "GOREGAON"];
+        const dummyStationsList = ["NAHUR", "BHANDUP", "VIKHROLI", "SION", "PAREL", "CURREY ROAD"];
 
         function buildRouteMap() {
             const container = document.getElementById('fixed-route-nodes');
