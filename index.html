@@ -3283,6 +3283,11 @@
     
     /* station names removed - the route map shows project names only */
     .route-dummy .node-label { display: none !important; }
+    /* The .card-expand.open rule sits inside a media block that does not win at
+       desktop widths, so an opened card stayed at max-height:0 and read as empty.
+       Declared here at the end of the sheet so the open state actually applies. */
+    .stack-card .card-expand { max-height: 0; opacity: 0; overflow: hidden; }
+    .stack-card .card-expand.open { max-height: 1200px; opacity: 1; }
 </style>
 </head>
 <body class="overflow-x-hidden selection:bg-[var(--blue)] selection:text-[var(--beige)]">
@@ -3944,7 +3949,7 @@
                 </section>
 
                 <!-- 3. EXPERIENCE -->
-                <section id="experience" class="w-full h-screen min-h-[800px] relative bg-[var(--blue)] border-b-grid z-20 overflow-hidden flex flex-col justify-center pb-12 md:pb-20">
+                <section id="experience" class="w-full h-auto min-h-[1300px] relative bg-[var(--blue)] border-b-grid z-20 overflow-visible flex flex-col justify-start pt-16 md:pt-24 pb-12 md:pb-20">
 
                     <!-- Creative Architectural & Editorial Background -->
                     <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
@@ -6484,8 +6489,8 @@
             stackData.forEach((c, i) => {
                 const theme = themes[i % themes.length];
                 const card = document.createElement('div');
-                card.className = `stack-card absolute w-full left-0 border-[2px] md:border-[3px] px-5 py-4 md:px-8 md:py-6 cursor-pointer ${theme.bg} ${theme.text} ${theme.border} ${theme.shadow}`;
-                const initialTilt = i % 2 === 0 ? -2.0 : 2.0;
+                card.className = `stack-card absolute w-full left-0 border-[2px] md:border-[3px] px-5 pt-3 pb-4 md:px-8 md:pt-4 md:pb-6 cursor-pointer ${theme.bg} ${theme.text} ${theme.border} ${theme.shadow}`;
+                const initialTilt = i % 2 === 0 ? -0.5 : 0.5;
                 card.style.transformOrigin = 'center center';
                 card.style.transform = `rotate(${initialTilt}deg)`;
                 
@@ -6510,7 +6515,7 @@
                     <div class="absolute inset-0 opacity-[0.05] pointer-events-none mix-blend-multiply bg-[url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E')]"></div>
 
                     <div class="flex justify-between items-start w-full relative z-20 gap-4 mb-2 pr-2 md:pr-4">
-                        <div class="flex flex-row items-baseline flex-wrap gap-x-4">
+                        <div class="flex flex-row items-start flex-wrap gap-x-4">
                             <div aria-hidden="true" class="font-['Bebas_Neue'] text-xl md:text-2xl uppercase tracking-wider opacity-90 shrink-0">
                                 ${c.company}
                             </div>
@@ -6583,7 +6588,7 @@
         function updateStack(immediate = false) {
             if(!stackArea) return;
             const _shortVP = window.innerWidth > 768 && window.innerHeight <= 800;
-            const STACK_GAP = window.innerWidth > 768 ? (_shortVP ? 70 : 95) : 75;
+            const STACK_GAP = window.innerWidth > 768 ? (_shortVP ? 105 : 130) : 110;
             const els = stackArea.querySelectorAll('.stack-card');
 
             // Increased push amount to make room for the much larger typography
@@ -6591,7 +6596,7 @@
             const collapsedCardBaseHeight = window.innerWidth > 768 ? (_shortVP ? 125 : 160) : 140;
             
             els.forEach((el, i) => {
-                const tilt = i % 2 === 0 ? -2.0 : 2.0;
+                const tilt = i % 2 === 0 ? -0.5 : 0.5;
                 const isOpen = stackOpenIdx === i;
                 const pushDown = stackOpenIdx >= 0 && i > stackOpenIdx ? pushAmount : 0;
                 
@@ -7363,14 +7368,8 @@
             metroEnterBtn.addEventListener('click', triggerMetroEntrance);
         }
         
-        // Lock the Experience/Projects section for a brief scroll duration
-        ScrollTrigger.create({
-            trigger: "#experience",
-            start: "top top",
-            end: "+=600",
-            pin: true,
-            pinSpacing: true,
-        });
+        // The Projects section grows with its content (cards expand), so it is no longer
+        // pinned - pinning a box taller than the viewport puts its lower half out of reach.
 
         // Lock the Metro section in place for a short scroll duration
         ScrollTrigger.create({
