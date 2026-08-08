@@ -3280,7 +3280,10 @@
 
         /* ── 1024×768 (Overrides 10): Reduce font size of places i have hustled at para */
         
-    </style>
+    
+    /* station names removed - the route map shows project names only */
+    .route-dummy .node-label { display: none !important; }
+</style>
 </head>
 <body class="overflow-x-hidden selection:bg-[var(--blue)] selection:text-[var(--beige)]">
 
@@ -7188,7 +7191,7 @@
                                 <!-- Subtle reflection on LED glass -->
                                 <div class="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent pointer-events-none"></div>
                                 <div class="text-[#FFB000] font-['DM_Mono'] text-[9px] md:text-[13px] font-bold tracking-widest uppercase w-full text-center whitespace-nowrap" style="text-shadow: 0 0 8px rgba(255,176,0,0.9);">
-                                    ${i === 0 ? `WELCOME TO MUMBAI LOCAL • NEXT STATION: ${transitStations[1].stationName}` : `कृपया दरवाजों से दूर रहें • NEXT STATION: ${transitStations[i+1] ? transitStations[i+1].stationName : 'TERMINUS'}`}
+                                    ${i === 0 ? `WELCOME TO MUMBAI LOCAL • NEXT UP: ${(transitStations[1].name || '').toUpperCase()}` : `कृपया दरवाजों से दूर रहें • NEXT UP: ${transitStations[i+1] ? (transitStations[i+1].name || '').toUpperCase() : 'TERMINUS'}`}
                                 </div>
                             </div>
                             
@@ -7448,7 +7451,7 @@
             ];
 
             if (announcementText && announcementBox && index > 0) {
-                const nextStationName = transitStations[index].stationName || `STATION ${index}`;
+                const nextStationName = (transitStations[index].name || '').toUpperCase() || `STOP ${index}`;
                 const secondaryLine = secondaryLines[(index - 1) % secondaryLines.length];
 
                 announcementText.innerHTML = `AGLA STATION <span class="text-white">${nextStationName}</span> HAI. ${secondaryLine.toUpperCase()}.`;
