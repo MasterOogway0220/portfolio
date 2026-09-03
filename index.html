@@ -680,8 +680,8 @@
 
         /* Evidence stamp annotations (Gloria Hallelujah captions) */
         .evidence-stamp-red > span:last-child {
-            font-size: clamp(11px, 1.1vw, 15px) !important;
-            line-height: 1.3 !important;
+            font-size: clamp(8px, 0.55vw, 10px) !important;
+            line-height: 1.25 !important;
         }
         .evidence-stamp-yellow > span:last-child {
             font-size: clamp(9px, 0.95vw, 12px) !important;
@@ -2470,6 +2470,11 @@
         font-size: 41px !important;
         left: 2% !important;
     }
+    /* 41px pushes the headline to a 7th line; drop the story by one line box
+       (41 * 1.08 = 44px) plus a gap so it clears "THEM MYSELF." */
+    #origin-micro-story {
+        margin-top: 60px !important;
+    }
     #art-polaroid {
         translate: 0 5px !important;
     }
@@ -3288,7 +3293,8 @@
        Declared here at the end of the sheet so the open state actually applies. */
     .stack-card .card-expand { max-height: 0; opacity: 0; overflow: hidden; }
     .stack-card .card-expand.open { max-height: 1200px; opacity: 1; }
-</style>
+
+    </style>
 </head>
 <body class="overflow-x-hidden selection:bg-[var(--blue)] selection:text-[var(--beige)]">
 
@@ -3716,44 +3722,6 @@
                                     <!-- Right Content Workspace (Absolute Stack Matching Blueprint Coordinates) -->
                                     <div class="relative flex-grow mt-6 mb-4 flex flex-col md:block items-center gap-8 md:gap-0 overflow-y-auto md:overflow-visible">
 
-                                        <!-- CLUSTER 1: Top Right (186M+ Archival Tag) -->
-                                        <div id="art-stats" class="relative md:absolute md:top-[5%] md:right-[8%] w-full max-w-[150px] transform rotate-[6deg] origin-top-right flex flex-col focus-lift-target z-30 pointer-events-auto">
-                                            
-                                            <!-- SVG String tying it to the page -->
-                                            <svg class="absolute -top-16 right-[16px] w-20 h-24 pointer-events-none z-0" style="filter: drop-shadow(1px 2px 1px rgba(0,0,0,0.1));">
-                                                <path d="M 50,0 C 40,30 20,40 16,80" fill="none" stroke="#d6d1c4" stroke-width="1.5" stroke-linecap="round"/>
-                                                <path d="M 52,0 C 50,40 30,50 16,80" fill="none" stroke="#b5af9f" stroke-width="1" stroke-linecap="round"/>
-                                            </svg>
-                                            
-                                            <!-- The Tag Body -->
-                                            <div class="relative w-full bg-[#E5DCC5] shadow-[2px_5px_15px_rgba(0,0,0,0.18),_inset_0_0_20px_rgba(0,0,0,0.03)] z-10" style="border-radius: 4px 24px 4px 4px; padding: 18px 14px;">
-                                                <!-- Noise Texture -->
-                                                <div class="absolute inset-0 opacity-[0.05] pointer-events-none" style="border-radius: inherit; background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); mix-blend-mode: multiply;"></div>
-                                                
-                                                <!-- Hole Punch with metal ring -->
-                                                <div class="absolute top-3 right-3 w-4 h-4 rounded-full bg-[#f6f3eb] shadow-[inset_1px_2px_4px_rgba(0,0,0,0.3)] flex items-center justify-center border-[0.5px] border-black/10">
-                                                    <!-- Metal eyelet -->
-                                                    <div class="w-3 h-3 rounded-full border-[1.5px] border-[#c0b7a1] shadow-[0_1px_1px_rgba(255,255,255,0.5),_inset_0_1px_1px_rgba(0,0,0,0.2)]"></div>
-                                                </div>
-
-                                                <div aria-hidden="true" class="text-[7px] font-['Schoolbell'] text-black/40 font-bold tracking-widest uppercase mb-1">IN 2+ YEARS</div>
-
-                                                <!-- Stamped text -->
-                                                <h4 class="font-['Bebas_Autumn'] font-['Bebas_Neue'] text-[46px] text-[#A62B2B] leading-none transform -rotate-[2deg] opacity-90 mix-blend-multiply mt-1" style="text-shadow: 0px 0px 1px rgba(166,43,43,0.3);">20+</h4>
-
-                                                <!-- Divider -->
-                                                <div class="w-[85%] h-[1px] bg-black/10 my-2 border-b border-white/30 relative z-10"></div>
-
-                                                <p aria-hidden="true" class="font-['Schoolbell'] text-[9px] uppercase tracking-[0.1em] text-black/70 font-bold leading-tight relative z-10">PROJECTS SHIPPED</p>
-                                            </div>
-                                            
-                                            <!-- Hand-drawn Arrow & Note -->
-                                            <div class="absolute top-full mt-3 -left-16 font-['Gloria_Hallelujah'] font-medium text-[8px] text-[var(--blue)] tracking-tight -rotate-[5deg] opacity-90 leading-[1.5] text-left" style="letter-spacing: -0.01em;">
-                                                <svg class="absolute -right-5 -top-1 w-8 h-8 opacity-90 mix-blend-multiply" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18 C12 16 16 11 18 5 M13 7 L18 5 L19 11" stroke-linejoin="round"/></svg>
-                                                crazy what happens<br>when you just keep<br>building & shipping.
-                                            </div>
-                                        </div>
-
                                         <!-- CLUSTER 2: Mid Right (Philosophy Print Cutout) -->
                                         <div id="art-terminal" class="relative md:absolute md:top-[12%] md:left-[8%] w-[90%] max-w-[240px] bg-[#fdfbf7] p-4 transform -rotate-[2deg] origin-center focus-lift-target z-20" style="box-shadow: 0 2px 5px rgba(0,0,0,0.1), inset 0 0 40px rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); border-left: 3px dashed rgba(0,0,0,0.15); filter: contrast(0.95);">
                                             <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E'); mix-blend-mode: multiply;"></div>
@@ -3778,7 +3746,7 @@
                                             <div class="absolute -top-2 -left-2 w-8 h-4 bg-white/30 transform -rotate-6 shadow-sm"></div>
 
                                             <div aria-hidden="true" class="text-[9px] font-bold text-[var(--navy)] tracking-wider mb-2 uppercase opacity-60">// WHERE I'VE BEEN BUILDING</div>
-                                            <p class="font-bold text-[12px] text-black mb-1">Frontend Developer &amp; Designer · 2+ yrs.</p>
+                                            <p class="font-bold text-[12px] text-black mb-1">Frontend Developer &amp; Designer · 2+ yrs.<br>Kaizen Infotech Solutions</p>
                                             <p class="text-black/60 mb-2">Shipping with <span class="border-b border-[#222]/30">React</span>, <span class="border-b border-[#222]/30">Next.js</span>, <span class="border-b border-[#222]/30">TypeScript</span>, <span class="border-b border-[#222]/30">Tailwind</span> & <span class="border-b border-[#222]/30">Node/Express</span>.</p>
                                             <p class="text-black/60">Built responsive apps and <span class="font-bold text-[var(--navy)]">Figma-to-production</span> UIs, and integrated <span class="font-bold text-[var(--navy)]">REST APIs</span> with enterprise .NET teams.</p>
                                             
@@ -3799,19 +3767,19 @@
                                             <!-- Red Stamp (₹4.4L+) -->
                                             <div class="evidence-stamp-red flex-1 p-3 flex flex-col justify-between h-[115px] focus-lift-target">
                                                 <div>
-                                                    <span class="font-['Bebas_Neue'] text-[32px] block leading-none tracking-tight mb-1">204</span>
-                                                    <span aria-hidden="true" class="font-['Schoolbell'] font-bold text-[8px] leading-tight block uppercase">API Endpoints</span>
+                                                    <span class="font-['Bebas_Neue'] text-[32px] block leading-none tracking-tight mb-1">SHIPPED</span>
+                                                    <span aria-hidden="true" class="font-['Schoolbell'] font-bold text-[8px] leading-tight block uppercase">Client Projects</span>
                                                 </div>
-                                                <span class="font-['Gloria_Hallelujah'] font-medium text-[9px] text-red-800/80 tracking-tight block text-right mt-1 leading-[1.1]">shipped in one ERP build.</span>
+                                                <span class="font-['Gloria_Hallelujah'] font-medium text-[8px] text-red-800/80 tracking-tight block text-right mt-1 leading-[1.15]">web, mobile &amp; ERPs. built with agentic AI.</span>
                                             </div>
 
                                             <!-- Yellow Dotted Stamp (5+) -->
                                             <div class="evidence-stamp-yellow flex-1 p-3 flex flex-col justify-between h-[115px] focus-lift-target">
                                                 <div>
-                                                    <span class="font-['Bebas_Neue'] text-[32px] block leading-none tracking-tight mb-1">6+</span>
-                                                    <span aria-hidden="true" class="font-['Schoolbell'] font-bold text-[8px] leading-tight block uppercase">Shipped Projects</span>
+                                                    <span class="font-['Bebas_Neue'] text-[32px] block leading-none tracking-tight mb-1">PAPER</span>
+                                                    <span aria-hidden="true" class="font-['Schoolbell'] font-bold text-[8px] leading-tight block uppercase">Published Research</span>
                                                 </div>
-                                                <span class="font-['Gloria_Hallelujah'] font-medium text-[8px] text-yellow-800/80 tracking-tight block text-right mt-1 leading-[1.1]">web apps, sites & tools, built end to end</span>
+                                                <span class="font-['Gloria_Hallelujah'] font-medium text-[8px] text-yellow-800/80 tracking-tight block text-right mt-1 leading-[1.1]">blockchain medical records. my MSc project.</span>
                                             </div>
 
                                             <!-- Blue Stamp (DU Rank 1) -->
@@ -4592,60 +4560,44 @@
         // Define stackData at the very top of the script so it is initialized before renderStack() execution
         const stackData = [
             {
-                company: 'AgentBandhu', desc: 'WhatsApp CRM for insurance agents · agentbandhu.com', duration: 'Next.js · TypeScript', role: 'SaaS Product',
+                company: 'Varanasi Ropeway AFC', desc: 'Ticketing and station operations for a public ropeway', duration: 'NestJS · Go · Postgres', role: 'Transit System',
                 points: [
-                    'A <strong class="text-current underline decoration-2 underline-offset-2">WhatsApp-first CRM for insurance agents</strong> — client records, policy renewal tracking and a shared inbox that keeps every customer conversation in one thread.',
-                    'Reminder scheduling built around policy renewal dates, with birthday and greeting messages going out through the same automated pipeline.'
+                    'Everything a rider or a station needs: buying a ticket at a counter, a kiosk, or on your phone, and walking through a gate that opens. One system behind all of it, so a ticket is <strong class="text-current underline decoration-2 underline-offset-2">the same ticket everywhere</strong>.',
+                    'The gates keep working when the network does not. Each one checks a ticket <strong class="text-current underline decoration-2 underline-offset-2">on its own, offline</strong>, and any change to a fare or a staff permission needs a second person to approve it.'
                 ],
-                stats: [{ num: 'WhatsApp', label: 'First CRM' }, { num: 'Automated', label: 'Renewal Reminders' }, { num: 'Shared', label: 'Team Inbox' }]
+                stats: [{ num: 'Offline', label: 'Gate Control' }, { num: 'Every', label: 'Channel, One Ticket' }, { num: 'Two-Person', label: 'Approvals' }]
             },
             {
-                company: 'Nexus Clubs', desc: 'Student club platform · web portals + mobile app', duration: 'Next.js 16 · Expo · Prisma', role: 'Platform',
+                company: 'Kaizen OMS', desc: 'The internal platform a software company runs itself on', duration: '.NET · React · Flutter', role: 'Internal Platform',
                 points: [
-                    '<strong class="text-current underline decoration-2 underline-offset-2">Four portals</strong> — super, zonal, college and student — on Next.js 16 with Prisma and MySQL, serving the web app and every API the mobile app calls.',
-                    'Expo / React Native app for club officers with <strong class="text-current underline decoration-2 underline-offset-2">QR check-in that replays offline</strong>, plus events, calendar and a member directory.'
+                    'Built to replace the four tools the company was paying for and switching between. Sales, invoicing, projects, HR and payroll, training and internal chat now sit in <strong class="text-current underline decoration-2 underline-offset-2">one place, on web and on mobile</strong>.',
+                    'The company bills under several legal entities, so invoicing had to handle <strong class="text-current underline decoration-2 underline-offset-2">GST, non-GST and export</strong> work, each with its own letterhead and bank details. Everyone only ever sees their own department.'
                 ],
-                stats: [{ num: '4', label: 'Portals' }, { num: 'Offline', label: 'QR Check-In' }, { num: 'Web +', label: 'Mobile' }]
+                stats: [{ num: 'Unified', label: 'Four Tools Into One' }, { num: 'Multi', label: 'Entity Invoicing' }, { num: 'Web +', label: 'Mobile' }]
             },
             {
-                company: 'Gaur HRMS', desc: 'Mini HRMS + payroll for an industrial services firm', duration: 'Next.js 16 · React Native', role: 'HRMS + Payroll',
+                company: 'Rotary Zones 4–8', desc: 'Membership platform for Rotary across five countries · rizones45678.org', duration: '.NET · Next.js · MySQL', role: 'Org Platform',
                 points: [
-                    'HRMS and payroll portal on <strong class="text-current underline decoration-2 underline-offset-2">Next.js 16</strong>, split across super-admin and head-office payroll roles.',
-                    'Paired with a <strong class="text-current underline decoration-2 underline-offset-2">React Native supervisor app</strong> on Expo, so site supervisors work from the field against one shared backend.'
+                    'Runs the whole structure, from the zone down through districts and clubs to individual members, with a <strong class="text-current underline decoration-2 underline-offset-2">different dashboard for each kind of officer</strong> and dues collected online.',
+                    'When a club pays for a website, it <strong class="text-current underline decoration-2 underline-offset-2">gets one built and live on its own address</strong> without anyone touching a server. Member records stay in step with Rotary International in the background.'
                 ],
-                stats: [{ num: '2', label: 'Apps, 1 Backend' }, { num: 'Expo', label: 'Supervisor App' }, { num: 'Payroll', label: 'Automation' }]
+                stats: [{ num: 'Auto', label: 'Site Provisioning' }, { num: 'Synced', label: 'With Rotary Intl.' }, { num: 'Five', label: 'Countries' }]
             },
             {
-                company: 'GHCBA Dashboard', desc: 'Member dashboard for a High Court Bar Association', duration: 'Next.js 16 · React 19 · Supabase', role: 'Member Portal',
+                company: 'AgentBandhu', desc: 'WhatsApp CRM for insurance agents · agentbandhu.com', duration: '.NET · Next.js · Flutter', role: 'SaaS Product',
                 points: [
-                    'Member dashboard for the <strong class="text-current underline decoration-2 underline-offset-2">Guwahati High Court Bar Association</strong> — Next.js 16 and React 19 on Supabase Postgres, hosted in the Mumbai region.',
-                    'The PRD called for .NET 8, SQL Server and IIS; <strong class="text-current underline decoration-2 underline-offset-2">rebuilt on Next.js + Supabase</strong> for a leaner stack and a faster path to production.'
+                    'Insurance agents live on WhatsApp, so the product does too. Client book, policies and every conversation in <strong class="text-current underline decoration-2 underline-offset-2">one thread per customer</strong>, on the web and in a mobile app.',
+                    'Birthday, anniversary and <strong class="text-current underline decoration-2 underline-offset-2">renewal reminders go out on their own</strong>, so an agent stops losing policies to the ones they forgot to chase.'
                 ],
-                stats: [{ num: 'Supabase', label: 'Postgres + Auth' }, { num: 'React 19', label: 'Next.js 16' }, { num: 'Mumbai', label: 'ap-south-1' }]
+                stats: [{ num: 'WhatsApp', label: 'First CRM' }, { num: 'Automated', label: 'Renewal Reminders' }, { num: 'Web +', label: 'Mobile App' }]
             },
             {
-                company: 'BVM 2026', desc: 'Trade-fair app prototype · Bharatiya Vyapar Mahotsav', duration: 'HTML · Figma', role: 'App Prototype',
+                company: 'trafficjam.life', desc: 'Vedic astrology app · Flutter', role: 'Mobile App', duration: 'Flutter · Dart',
                 points: [
-                    'Interactive prototype of the <strong class="text-current underline decoration-2 underline-offset-2">Bharatiya Vyapar Mahotsav 2026</strong> trade-fair app, built from a Figma design as one self-contained HTML file.',
-                    'Exhibitor directory, sector browsing and stall and product detail views, populated with real listings and logos from the official event.'
+                    'Reads your birth chart and gives you one honest answer for the day, a <strong class="text-current underline decoration-2 underline-offset-2">green, yellow or red signal</strong>, with the reasoning shown instead of a number you have to trust.',
+                    'Underneath it are the full charts, the daily panchang with a live Rahu Kaal countdown, and a <strong class="text-current underline decoration-2 underline-offset-2">paid channel to ask a real astrologer</strong> a question.'
                 ],
-                stats: [{ num: '22', label: 'Exhibitors' }, { num: 'Figma', label: 'To Prototype' }, { num: '1 File', label: 'No Build Step' }]
-            },
-            {
-                company: 'Traffic Jam', desc: 'Astrology consultation app · Flutter MVP', duration: 'Flutter · Dart', role: 'Mobile App',
-                points: [
-                    'Flutter app for the <strong class="text-current underline decoration-2 underline-offset-2">Traffic Jam for Life</strong> MVP — user profiles with birth data, an astrology engine and in-app consultations.',
-                    'Built against a documented service split: auth, user, astro engine, consultation and notifications sitting behind an API gateway.'
-                ],
-                stats: [{ num: 'Flutter', label: 'iOS + Android' }, { num: 'Swiss Eph.', label: 'Astro Engine' }, { num: '5', label: 'Backend Services' }]
-            },
-            {
-                company: 'Rotary Zones 4–8', desc: 'Multi-country Rotary zone site · rizones45678.org', duration: 'Next.js · TypeScript', role: 'Org Website',
-                points: [
-                    'Public site for <strong class="text-current underline decoration-2 underline-offset-2">Rotary Zones 4 to 8</strong>, covering member clubs across India, Sri Lanka, Nepal, the Maldives and Bhutan.',
-                    'Content organised around the seven areas of focus, with a dedicated section for the Sri Lanka Rotary Institute 2026.'
-                ],
-                stats: [{ num: '5', label: 'Nations' }, { num: '7', label: 'Causes' }, { num: 'Zones 4–8', label: 'Rotary' }]
+                stats: [{ num: 'Daily', label: 'Signal Reading' }, { num: 'Kundli', label: 'Chart Engine' }, { num: 'Flutter', label: 'iOS + Android' }]
             }
         ];
 
@@ -6158,10 +6110,9 @@
             aboutTl.to('#cinematic-spotlight', { ...spotTo('#art-terminal'),        duration: 3.4, ease: "sine.inOut" }, 13.5);
             aboutTl.to(nodes[4], { opacity: 0.8, duration: 0.2 }, 16.9);
 
-            // Node 5 — 186M+ Stats (art-stats). Spotlight visits after philosophy.
-            // Line draws T=16.9→19.4 (dur 2.5).
+            // Node 5 — stats tag removed; spotlight holds on the philosophy cutout
+            // through this beat. Line still draws T=16.9→19.4 (dur 2.5).
             aboutTl.to('#notebook-container',  { rotationX: 8,  rotationY: 2,  duration: 2.5, ease: "sine.inOut" }, 16.9);
-            aboutTl.to('#cinematic-spotlight', { ...spotTo('#art-stats'),           duration: 2.5, ease: "sine.inOut" }, 16.9);
             aboutTl.to(nodes[5], { opacity: 0.8, duration: 0.2 }, 19.4);
 
             // Node 6 — Experience Typewriter.
@@ -6593,10 +6544,10 @@
                     if (stackOpenIdx !== i) gsap.to(card, { y: 0, scale: 1, rotationX: 0, rotationY: 0, duration: 0.3, ease: "power2.out", overwrite: "auto" });
                 });
 
-                card.addEventListener('click', () => { 
+                card.addEventListener('click', () => {
                     gsap.to(card, { y: 0, duration: 0.2, overwrite: "auto" }); // Reset hover state
-                    stackOpenIdx = stackOpenIdx === i ? -1 : i; 
-                    updateStack(false); 
+                    stackOpenIdx = stackOpenIdx === i ? -1 : i;
+                    updateStack(false);
                     if (typeof triggerExploration === 'function') triggerExploration(`stack_card_${i}`);
                 });
                 stackArea.appendChild(card);
@@ -6884,152 +6835,150 @@
 
         const inventoryData = [
             {
-                id: 'Finance CRM', client: 'Finance CRM', name: 'Finance CRM', tags: ['React', 'Electron', 'Node.js', 'REST APIs'], stat: '5-Tier RBAC', bg: '#F4EFE6', text: '#051024', sysId: '01',
+                id: 'Finance CRM', client: 'Finance CRM', name: 'Finance CRM', tags: ['Next.js', 'Prisma', 'MySQL', 'Electron'], stat: 'Desktop App', bg: '#F4EFE6', text: '#051024', sysId: '01',
                 keyword: 'Desktop',
-                summary: "Windows desktop CRM for a securities brokerage — real-time dashboards and automated NSE ledger reconciliation.",
-                points: ["Packaged a React app as a native Windows desktop app with Electron", "Automated NSE ledger reconciliation end to end", "Built 5-tier role-based access control across the platform"],
-                metrics: ["5-TIER", "REAL-TIME", "NSE"],
-                metricLabels: ["RBAC", "DASHBOARDS", "LEDGER AUTO"],
+                summary: "The system a stock brokerage runs its day on — clients, brokerage, follow-ups and reporting, as a Windows app.",
+                points: ["Equity and mutual fund handled as the separate businesses they actually are", "The daily brokerage statement uploads and sorts itself out per client", "Follow-up messages that respect office hours and stop when someone opts out"],
+                metrics: ["DESKTOP", "LEDGER", "OUTREACH"],
+                metricLabels: ["WINDOWS APP", "DAILY IMPORT", "WHATSAPP"],
                 customHTML: `
                 <div class="brutal-wrap" style="--bg-color: #F4EFE6; --text-color: #051024;">
                     <div class="reveal-blur">
-                        <span class="brutal-overline">Freelance · Frontend + Desktop</span>
+                        <span class="brutal-overline">Freelance &middot; Frontend + Desktop</span>
                         <h1 class="brutal-title">FINANCE CRM</h1>
-                        <div class="brutal-sub">A CRM for a securities brokerage firm, packaged as a Windows desktop app</div>
+                        <div class="brutal-sub">The system a stock brokerage runs its day on</div>
                         <div class="brutal-tags">
-                            <span class="brutal-tag">React</span>
+                            <span class="brutal-tag">Next.js</span>
+                            <span class="brutal-tag">Prisma</span>
+                            <span class="brutal-tag">MySQL</span>
                             <span class="brutal-tag">Electron</span>
-                            <span class="brutal-tag">Node.js</span>
-                            <span class="brutal-tag">REST APIs</span>
                         </div>
                     </div>
 
                     <div class="brutal-hook reveal-text">
-                        <span class="brutal-overline mb-3 block" style="font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.8;">THE BRIEF</span>
+                        <span class="brutal-overline mb-3 block" style="font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.8;">WHAT IT IS</span>
                         A brokerage running on spreadsheets.<br/>
-                        <span class="font-['DM_Sans'] font-[400] text-xl md:text-3xl tracking-tight mt-2 inline-block mb-4">The data was there. A secure, usable workflow wasn't.</span>
+                        <span class="font-['DM_Sans'] font-[400] text-xl md:text-3xl tracking-tight mt-2 inline-block mb-4">Dealers tracked their own clients, the back office tracked the money, and no two people saw the same picture. This gave everyone one.</span>
                         <div class="font-['Schoolbell'] text-xs uppercase tracking-widest opacity-80 space-y-1">
-                            <div>— Manual NSE ledger reconciliation, every day</div>
-                            <div>— No role separation across the team</div>
-                            <div>— Reporting scattered across tools</div>
+                            <div>&mdash; Clients, tasks, leave and reporting in one place</div>
+                            <div>&mdash; Each desk sees only its own work</div>
+                            <div>&mdash; Follow-ups that actually go out</div>
                         </div>
                     </div>
 
                     <div class="brutal-grid-3 reveal-blur" style="transition-delay: 0.2s;">
                         <div class="brutal-grid-item">
                             <div class="brutal-num">01</div>
-                            <div class="brutal-item-title text-xl">Desktop-grade UX</div>
-                            <div class="brutal-item-desc">Shipped a React app as a native <strong class="text-[var(--text-color)] font-bold">Windows desktop app with Electron</strong> — a real app, not a browser tab.</div>
+                            <div class="brutal-item-title text-xl">Two Businesses</div>
+                            <div class="brutal-item-desc">Equity broking and mutual fund distribution are different jobs, so each got <strong class="text-[var(--text-color)] font-bold">its own workflow</strong> rather than one shared screen with a filter on it.</div>
                         </div>
                         <div class="brutal-grid-item">
                             <div class="brutal-num">02</div>
-                            <div class="brutal-item-title text-xl">Ledger Automation</div>
-                            <div class="brutal-item-desc">Automated <strong class="text-[var(--text-color)] font-bold">NSE ledger reconciliation</strong>, replacing manual daily cross-checks with a reliable pipeline.</div>
+                            <div class="brutal-item-title text-xl">The Daily Ledger</div>
+                            <div class="brutal-item-desc">The brokerage statement comes in as a spreadsheet every day. The app reads it <strong class="text-[var(--text-color)] font-bold">client by client</strong>, works out who traded, and a bad upload can be undone.</div>
                         </div>
                         <div class="brutal-grid-item">
                             <div class="brutal-num">03</div>
-                            <div class="brutal-item-title text-xl">5-Tier RBAC</div>
-                            <div class="brutal-item-desc">Designed a <strong class="text-[var(--text-color)] font-bold">five-tier role-based access</strong> system so every role sees exactly what it should.</div>
+                            <div class="brutal-item-title text-xl">Client Follow-Ups</div>
+                            <div class="brutal-item-desc">Quiet clients get a WhatsApp nudge, <strong class="text-[var(--text-color)] font-bold">inside office hours and never twice</strong>. It ships as a desktop app so this keeps running with the window shut.</div>
                         </div>
                     </div>
 
-                    <div class="brutal-overline mt-12 w-max reveal-text">Tech & Impact // Metrics</div>
+                    <div class="brutal-overline mt-12 w-max reveal-text">What It Runs On</div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-[3rem] my-16 reveal-blur" style="transition-delay: 0.4s;">
-                        <div class="brutal-stat-card"><div class="brutal-stat-big">5-Tier</div><div class="brutal-stat-sub">RBAC</div><div class="brutal-stat-label">Access control across the app</div></div>
-                        <div class="brutal-stat-card"><div class="brutal-stat-big">Real-time</div><div class="brutal-stat-sub">Dashboards</div><div class="brutal-stat-label">Live brokerage metrics</div></div>
-                        <div class="brutal-stat-card"><div class="brutal-stat-big">NSE</div><div class="brutal-stat-sub">Ledger</div><div class="brutal-stat-label">Automated reconciliation</div></div>
-                        <div class="brutal-stat-card"><div class="brutal-stat-big">Electron</div><div class="brutal-stat-sub">Desktop</div><div class="brutal-stat-label">Native Windows build</div></div>
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">Windows</div><div class="brutal-stat-sub">Desktop App</div><div class="brutal-stat-label">background worker included</div></div>
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">Equity</div><div class="brutal-stat-sub">&amp; Mutual Fund</div><div class="brutal-stat-label">separate workflows</div></div>
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">Role</div><div class="brutal-stat-sub">Based Access</div><div class="brutal-stat-label">down to a read-only accountant</div></div>
                     </div>
                 </div>`
             },
             {
-                id: 'NPS ERP', client: 'NPS ERP', name: 'NPS ERP', tags: ['Next.js', 'Node/Express', 'MySQL'], stat: '204 Endpoints', bg: '#012CEB', text: '#F4EFE6', sysId: '02',
+                id: 'NPS ERP', client: 'NPS ERP', name: 'NPS ERP', tags: ['Next.js', 'Prisma', 'MySQL'], stat: 'Full ERP', bg: '#012CEB', text: '#F4EFE6', sysId: '02',
                 keyword: 'Enterprise',
-                summary: "Multi-tenant ERP for a steel manufacturer — GST e-invoice compliance and configurable document generation.",
-                points: ["Built 204 API endpoints across 110 database models", "Delivered GST e-invoice compliance for the manufacturer", "Shipped 12+ configurable PDF document templates"],
-                metrics: ["204", "110", "12+"],
-                metricLabels: ["API ENDPOINTS", "DB MODELS", "PDF TEMPLATES"],
+                summary: "One system for a steel pipe and fitting business — from the first enquiry through to the crate leaving and the invoice being paid.",
+                points: ["The whole cycle: enquiry, quotation, order, purchase, stock, quality, dispatch, payment", "Generates the paperwork the trade runs on, from quotations to test certificates", "Traceability from the steel arriving to the crate that shipped"],
+                metrics: ["END-TO-END", "QUALITY", "GST"],
+                metricLabels: ["ORDER CYCLE", "TRACEABILITY", "INVOICING"],
                 customHTML: `
                 <div class="brutal-wrap" style="--bg-color: #012CEB; --text-color: #F4EFE6;">
                     <div class="reveal-blur">
-                        <span class="brutal-overline">Frontend + Backend · Enterprise</span>
+                        <span class="brutal-overline">Frontend + Backend &middot; Enterprise</span>
                         <h1 class="brutal-title">NPS ERP</h1>
-                        <div class="brutal-sub">A multi-tenant ERP for a steel manufacturing firm</div>
+                        <div class="brutal-sub">One system for a steel pipe and fitting business</div>
                         <div class="brutal-tags">
                             <span class="brutal-tag">Next.js</span>
-                            <span class="brutal-tag">Node / Express</span>
+                            <span class="brutal-tag">Prisma</span>
                             <span class="brutal-tag">MySQL</span>
                         </div>
                     </div>
 
                     <div class="brutal-hook reveal-text">
-                        <span class="brutal-overline mb-3 block" style="font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.8;">THE BRIEF</span>
-                        One factory. Many moving parts.<br/>
-                        <span class="font-['DM_Sans'] font-[400] text-xl md:text-3xl tracking-tight mt-2 inline-block mb-4">Inventory, invoicing and compliance, all in disconnected sheets.</span>
+                        <span class="brutal-overline mb-3 block" style="font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.8;">WHAT IT IS</span>
+                        One trade. Many moving parts.<br/>
+                        <span class="font-['DM_Sans'] font-[400] text-xl md:text-3xl tracking-tight mt-2 inline-block mb-4">A customer asks what a pipe costs. That question has to survive all the way to a shipped crate and a paid invoice. This follows it the whole way.</span>
                         <div class="font-['Schoolbell'] text-xs uppercase tracking-widest opacity-80 space-y-1">
-                            <div>— Multi-tenant data isolation</div>
-                            <div>— GST e-invoice compliance</div>
-                            <div>— Configurable document generation</div>
+                            <div>&mdash; Enquiry to quotation to order to dispatch</div>
+                            <div>&mdash; Quality checks and test certificates built in</div>
+                            <div>&mdash; GST invoicing that stays audit-ready</div>
                         </div>
                     </div>
 
                     <div class="brutal-grid-3 reveal-blur" style="transition-delay: 0.2s;">
                         <div class="brutal-grid-item">
                             <div class="brutal-num">01</div>
-                            <div class="brutal-item-title text-xl">204 Endpoints</div>
-                            <div class="brutal-item-desc">Architected <strong class="text-[var(--text-color)] font-bold">204 REST API endpoints across 110 models</strong> to cover the full operation.</div>
+                            <div class="brutal-item-title text-xl">The Whole Cycle</div>
+                            <div class="brutal-item-desc">Enquiries, quotations, sales and purchase orders, stock, quality, dispatch and payment all sit in <strong class="text-[var(--text-color)] font-bold">one connected system</strong> instead of a shared drive full of spreadsheets.</div>
                         </div>
                         <div class="brutal-grid-item">
                             <div class="brutal-num">02</div>
-                            <div class="brutal-item-title text-xl">GST Compliance</div>
-                            <div class="brutal-item-desc">Delivered <strong class="text-[var(--text-color)] font-bold">GST e-invoice compliance</strong> so billing stays audit-ready by default.</div>
+                            <div class="brutal-item-title text-xl">Quality &amp; Traceability</div>
+                            <div class="brutal-item-desc">Inspections, failure reports and mill test certificates, with every batch <strong class="text-[var(--text-color)] font-bold">traceable from the steel arriving to the crate that left</strong>.</div>
                         </div>
                         <div class="brutal-grid-item">
                             <div class="brutal-num">03</div>
-                            <div class="brutal-item-title text-xl">Configurable Docs</div>
-                            <div class="brutal-item-desc">Built <strong class="text-[var(--text-color)] font-bold">12+ configurable PDF templates</strong> for invoices, challans and reports.</div>
+                            <div class="brutal-item-title text-xl">The Paperwork</div>
+                            <div class="brutal-item-desc">Quotations, invoices, packing lists, test certificates and dispatch dossiers all <strong class="text-[var(--text-color)] font-bold">come out of the system</strong>, formatted the way this trade expects them.</div>
                         </div>
                     </div>
 
-                    <div class="brutal-overline mt-12 w-max reveal-text">Tech & Impact // Metrics</div>
+                    <div class="brutal-overline mt-12 w-max reveal-text">What It Runs On</div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-[3rem] my-16 reveal-blur" style="transition-delay: 0.4s;">
-                        <div class="brutal-stat-card"><div class="brutal-stat-big">204</div><div class="brutal-stat-sub">API Endpoints</div><div class="brutal-stat-label">across the platform</div></div>
-                        <div class="brutal-stat-card"><div class="brutal-stat-big">110</div><div class="brutal-stat-sub">DB Models</div><div class="brutal-stat-label">normalized schema</div></div>
-                        <div class="brutal-stat-card"><div class="brutal-stat-big">12+</div><div class="brutal-stat-sub">PDF Templates</div><div class="brutal-stat-label">configurable output</div></div>
-                        <div class="brutal-stat-card"><div class="brutal-stat-big">Multi</div><div class="brutal-stat-sub">Tenant</div><div class="brutal-stat-label">isolated per client</div></div>
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">End</div><div class="brutal-stat-sub">To End</div><div class="brutal-stat-label">enquiry through to payment</div></div>
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">Traced</div><div class="brutal-stat-sub">Every Batch</div><div class="brutal-stat-label">steel in, crate out</div></div>
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">GST</div><div class="brutal-stat-sub">Invoicing</div><div class="brutal-stat-label">audit-ready by default</div></div>
                     </div>
                 </div>`
             },
             {
-                id: 'MedChain Secure', client: 'MedChain Secure', name: 'MedChain Secure', tags: ['Next.js', 'Solidity', 'IPFS', 'Ethereum'], stat: 'Research Paper', bg: '#051024', text: '#F4EFE6', sysId: '03',
+                id: 'MedChain Secure', client: 'MedChain Secure', name: 'MedChain Secure', tags: ['Next.js', 'Solidity', 'IPFS', 'Sepolia'], stat: 'Research Project', bg: '#051024', text: '#F4EFE6', sysId: '03',
                 keyword: 'Blockchain',
-                summary: "Decentralized medical records system with role-based access, and the co-authored research paper behind it.",
-                points: ["Co-authored a research paper on blockchain medical records", "Smart contracts enforce patient, doctor and hospital permissions", "Files encrypted before IPFS storage, MetaMask for authentication"],
-                metrics: ["IPFS", "3-ROLE", "ETHEREUM"],
-                metricLabels: ["DECENTRALIZED", "ACCESS CONTROL", "TESTNET"],
+                summary: "Medical records the patient actually owns — files encrypted before they are stored, and permission to open them held on the blockchain.",
+                points: ["The patient grants and revokes access, and every grant is recorded permanently", "Files are encrypted before they ever leave the app", "Separate views for patients, doctors, hospitals, labs, pharmacists and insurers"],
+                metrics: ["ON-CHAIN", "ENCRYPTED", "SEPOLIA"],
+                metricLabels: ["ACCESS CONTROL", "BEFORE STORAGE", "TESTNET"],
                 customHTML: `
                 <div class="brutal-wrap" style="--bg-color: #051024; --text-color: #F4EFE6;">
                     <div class="reveal-blur">
-                        <span class="brutal-overline">Research &middot; Blockchain &middot; Co-authored Paper</span>
+                        <span class="brutal-overline">Research &middot; Blockchain &middot; MSc Project</span>
                         <h1 class="brutal-title">MEDCHAIN SECURE</h1>
-                        <div class="brutal-sub">A blockchain-based medical records file sharing system</div>
+                        <div class="brutal-sub">Medical records the patient actually owns</div>
                         <div class="brutal-tags">
                             <span class="brutal-tag">Next.js</span>
                             <span class="brutal-tag">Solidity</span>
                             <span class="brutal-tag">IPFS</span>
-                            <span class="brutal-tag">Ethereum</span>
+                            <span class="brutal-tag">Sepolia</span>
                         </div>
                     </div>
 
                     <div class="brutal-hook reveal-text">
-                        <span class="brutal-overline mb-3 block" style="font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.8;">THE PAPER</span>
-                        Carrying paper records into an emergency does not work.<br/>
-                        <span class="font-['DM_Sans'] font-[400] text-xl md:text-3xl tracking-tight mt-2 inline-block mb-4">"MedChain Secure: A Blockchain-Based Medical Records File Sharing System" &mdash; co-authored with Rashmi M. Pote, Department of Computer Science, G. N. Khalsa College (Autonomous), Mumbai.</span>
+                        <span class="brutal-overline mb-3 block" style="font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.8;">WHAT IT IS</span>
+                        Your records live wherever you were last treated.<br/>
+                        <span class="font-['DM_Sans'] font-[400] text-xl md:text-3xl tracking-tight mt-2 inline-block mb-4">Change hospitals and you start from nothing. This turns it around: the file is encrypted and stored openly, and only the patient decides who may open it.</span>
                         <div class="font-['Schoolbell'] text-xs uppercase tracking-widest opacity-80 space-y-1">
-                            <div>&mdash; Written and built, not just theorised</div>
-                            <div>&mdash; Tested on the Ethereum testnet</div>
+                            <div>&mdash; My MSc research project, written and built</div>
+                            <div>&mdash; Deployed to the Sepolia testnet</div>
                             <div>&mdash; Patient owns the access, not the hospital</div>
                         </div>
                     </div>
@@ -7037,27 +6986,27 @@
                     <div class="brutal-grid-3 reveal-blur" style="transition-delay: 0.2s;">
                         <div class="brutal-grid-item">
                             <div class="brutal-num">01</div>
-                            <div class="brutal-item-title text-xl">Role-Based Access</div>
-                            <div class="brutal-item-desc">Smart contracts enforce what <strong class="text-[var(--text-color)] font-bold">patients, doctors and hospitals</strong> can each see and do.</div>
+                            <div class="brutal-item-title text-xl">Patient Holds The Key</div>
+                            <div class="brutal-item-desc">A patient <strong class="text-[var(--text-color)] font-bold">grants and takes back access themselves</strong>, and every grant, revoke and view is written somewhere nobody can quietly edit later.</div>
                         </div>
                         <div class="brutal-grid-item">
                             <div class="brutal-num">02</div>
-                            <div class="brutal-item-title text-xl">Encrypted Storage</div>
-                            <div class="brutal-item-desc">Records are encrypted before they reach <strong class="text-[var(--text-color)] font-bold">IPFS</strong>, with MetaMask handling authentication.</div>
+                            <div class="brutal-item-title text-xl">Encrypted First</div>
+                            <div class="brutal-item-desc">Files are <strong class="text-[var(--text-color)] font-bold">encrypted before they leave the app</strong>, so what actually gets stored is unreadable to anyone holding it.</div>
                         </div>
                         <div class="brutal-grid-item">
                             <div class="brutal-num">03</div>
-                            <div class="brutal-item-title text-xl">Emergency Access</div>
-                            <div class="brutal-item-desc">Lookup by <strong class="text-[var(--text-color)] font-bold">patient ID or phone number</strong>, so an unfamiliar hospital is not starting from zero.</div>
+                            <div class="brutal-item-title text-xl">Everyone In The Room</div>
+                            <div class="brutal-item-desc">Patients, doctors, hospitals, labs, pharmacists, insurers and emergency responders each get <strong class="text-[var(--text-color)] font-bold">their own view</strong> of the same record.</div>
                         </div>
                     </div>
 
-                    <div class="brutal-overline mt-12 w-max reveal-text">Tech &amp; Findings // Metrics</div>
+                    <div class="brutal-overline mt-12 w-max reveal-text">What It Runs On</div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-[3rem] my-16 reveal-blur" style="transition-delay: 0.4s;">
-                        <div class="brutal-stat-card"><div class="brutal-stat-big">IPFS</div><div class="brutal-stat-sub">Decentralized</div><div class="brutal-stat-label">no single owner</div></div>
-                        <div class="brutal-stat-card"><div class="brutal-stat-big">3-Role</div><div class="brutal-stat-sub">Access Control</div><div class="brutal-stat-label">enforced on-chain</div></div>
-                        <div class="brutal-stat-card"><div class="brutal-stat-big">Ethereum</div><div class="brutal-stat-sub">Testnet</div><div class="brutal-stat-label">tamper-evident</div></div>
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">On-Chain</div><div class="brutal-stat-sub">Access Control</div><div class="brutal-stat-label">granted and revoked by the patient</div></div>
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">Encrypted</div><div class="brutal-stat-sub">Before Storage</div><div class="brutal-stat-label">unreadable at rest</div></div>
+                        <div class="brutal-stat-card"><div class="brutal-stat-big">Sepolia</div><div class="brutal-stat-sub">Testnet</div><div class="brutal-stat-label">deployed and tested</div></div>
                     </div>
                 </div>`
             }
